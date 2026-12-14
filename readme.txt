@@ -44,23 +44,19 @@ If you want a fully automatic, hands-off compliance suite, look at Complianz or 
 = Example: Google Analytics 4 =
 The code generated for an Application looks something like this:
 
-```
-<script type="text/plain" data-type="application/javascript" data-name="google-analytics">
-// Your Google Analytics code, all except the script tags, which we replace with this one...
-</script>
-```
+    <script type="text/plain" data-type="application/javascript" data-name="google-analytics">
+    // Your Google Analytics code, all except the script tags, which we replace with this one...
+    </script>
 
 Leave your external script tag as-is and replace only the inline script with the snippet above, so you end up with something like this (replace `G-XXXXXXXXXX` with your own measurement ID):
 
-```
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script type="text/plain" data-type="application/javascript" data-name="google-analytics">
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX');
-</script>
-```
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script type="text/plain" data-type="application/javascript" data-name="google-analytics">
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
 
 Note that the external `gtag.js` loader in this example is not gated by consent on its own; if you need it blocked until consent is given as well, gate it too, using `type="text/plain"` with `data-type="application/javascript"` and `data-src` instead of `src`.
 
