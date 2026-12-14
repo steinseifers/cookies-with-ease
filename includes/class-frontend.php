@@ -128,6 +128,7 @@ class CookiesWithEase_Frontend
 		$appOptOutDescription = __("This app is loaded by default (but you can opt out)", "stein-cookies-with-ease");
 		$appRequired = __("(always required)", "stein-cookies-with-ease");
 		$appRequiredDescription = __("This application is always required", "stein-cookies-with-ease");
+		$purposesEssential = __("Essential", "stein-cookies-with-ease");
 		$purposesAnalytics = __("Analytics", "stein-cookies-with-ease");
 		$purposesSecurity = __("Security", "stein-cookies-with-ease");
 		$purposesAdvertising = __("Advertising", "stein-cookies-with-ease");
@@ -176,6 +177,7 @@ class CookiesWithEase_Frontend
 			'purposesAdvertising' => $purposesAdvertising,
 			'purposesStyling' => $purposesStyling,
 			'purposesStatistics' => $purposesStatistics,
+			'purposesEssential' => $purposesEssential,
 			'purposesFunctionality' => $purposesFunctionality,
 			'purposesOther' => $purposesOther,
 			'contextualConsentDescription' => $contextualConsentDescription,
@@ -199,7 +201,8 @@ class CookiesWithEase_Frontend
 		$slug = get_post_field( 'post_name', get_post() );
 
 		$default_checked  = ! cookieswithease_meta_flag( get_the_ID(), 'klaro_default_state' );
-		$required_checked = cookieswithease_meta_flag( get_the_ID(), 'klaro_required' );
+		$required_checked = cookieswithease_meta_flag( get_the_ID(), 'klaro_required' )
+			|| in_array( 'essential', (array) get_post_meta( get_the_ID(), 'klaro_purposes', false ), true );
 		$optout_checked   = cookieswithease_meta_flag( get_the_ID(), 'klaro_optout' );
 		$onlyonce_checked = cookieswithease_meta_flag( get_the_ID(), 'klaro_onlyonce' );
 

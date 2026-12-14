@@ -11,6 +11,20 @@ jQuery(document).ready(function($){
     return window.confirm("Reset to default settings?");
   });
 
+  // "Essential" purpose implies "Required": tick and lock the checkbox.
+  // The server enforces this too; the lock is only for clarity.
+  var $purpose = $("#klaro_purposes"), $required = $("#klaro_required"), $note = $("#klaro_required_note");
+  function syncEssential() {
+    var essential = $purpose.val() === "essential";
+    if (essential) { $required.prop("checked", true); }
+    $required.prop("disabled", essential);
+    $note.toggle(essential);
+  }
+  if ($purpose.length && $required.length) {
+    $purpose.on("change", syncEssential);
+    syncEssential();
+  }
+
   $(".cookieswithease-scheme-pill input[type=radio]").change(function() {
     $(".cookieswithease-scheme-option").removeClass("is-active");
     $(this).closest(".cookieswithease-scheme-option").addClass("is-active");

@@ -84,6 +84,7 @@ class CookiesWithEase_Metabox {
 				<label><?php esc_html_e( 'Purpose', 'stein-cookies-with-ease' ); ?></label>
 
               	<select id="klaro_purposes" name="klaro_purposes">
+	                <option value="essential" <?php selected( esc_attr( $klaro_purposes ), 'essential' )?> ><?php esc_html_e("Essential", "stein-cookies-with-ease"); ?></option>
 	                <option value="analytics" <?php selected( esc_attr( $klaro_purposes ), 'analytics' )?> ><?php esc_html_e("Analytics", "stein-cookies-with-ease"); ?></option>
 	                <option value="advertising" <?php selected( esc_attr( $klaro_purposes ), 'advertising')?> ><?php esc_html_e("Advertising", "stein-cookies-with-ease");?></option>
                     <option value="security" <?php selected( esc_attr( $klaro_purposes ), 'security')?> ><?php esc_html_e("Security", "stein-cookies-with-ease");?></option>
@@ -98,7 +99,8 @@ class CookiesWithEase_Metabox {
 			</p>
 
             <p>
-				<label><input type="checkbox" name="klaro_required" value="1" <?php checked( $klaro_required, 1 ); ?> /><?php esc_html_e( 'Required. If "required" is set to true, Klaro will not allow this app to be disabled by the user.', 'stein-cookies-with-ease' ); ?></label>
+				<label><input type="checkbox" id="klaro_required" name="klaro_required" value="1" <?php checked( $klaro_required, 1 ); ?> /><?php esc_html_e( 'Required. If "required" is set to true, Klaro will not allow this app to be disabled by the user.', 'stein-cookies-with-ease' ); ?></label>
+				<span class="description" id="klaro_required_note" style="display:none;"><?php esc_html_e( 'Always set for the "Essential" purpose.', 'stein-cookies-with-ease' ); ?></span>
 			</p>
 
              <p>
@@ -231,6 +233,11 @@ class CookiesWithEase_Metabox {
 		update_post_meta( $post_id, 'klaro_default_state', esc_attr( $klaro_default_state ) );
 
 		$klaro_required = ( isset( $_POST['klaro_required'] ) && '1' === $_POST['klaro_required'] ) ? 1 : 0; // Input var okay.
+		// The "Essential" purpose is always required, regardless of the checkbox
+		// (a disabled checkbox is not submitted, and the request could be crafted).
+		if ( isset( $_POST['klaro_purposes'] ) && 'essential' === sanitize_text_field( wp_unslash( $_POST['klaro_purposes'] ) ) ) { // Input var okay.
+			$klaro_required = 1;
+		}
 		update_post_meta( $post_id, 'klaro_required', esc_attr( $klaro_required ) );
 
 		$klaro_optout = ( isset( $_POST['klaro_optout'] ) && '1' === $_POST['klaro_optout'] ) ? 1 : 0; // Input var okay.

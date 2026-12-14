@@ -2,7 +2,7 @@
 	/*
 	Plugin Name: Stein's Cookies with Ease
 	Description: A simple, privacy-friendly cookie consent manager based on Klaro!. Gate third-party scripts and embeds behind visitor consent, manage them as Applications, and style the banner with built-in color schemes.
-	Version: 1.0.0
+	Version: 1.0.1
 	Requires at least: 5.8
 	Requires PHP: 7.4
 	Author: Steinseifers Kommunikationswerkstatt
@@ -20,7 +20,7 @@
 defined('ABSPATH') or die("Cannot access pages directly.");
 
 // Single source of truth for the version; the plugin header above is text only.
-define( 'COOKIESWITHEASE_VERSION', '1.0.0' );
+define( 'COOKIESWITHEASE_VERSION', '1.0.1' );
 define( 'COOKIESWITHEASE_FILE', __FILE__ );
 define( 'COOKIESWITHEASE_DIR', plugin_dir_path( __FILE__ ) );
 

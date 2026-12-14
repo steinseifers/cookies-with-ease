@@ -404,3 +404,12 @@ msgstr ""
 #: includes/default-applications.php:55
 msgid "Embedded Vimeo videos can set cookies and load third-party scripts once played."
 msgstr ""
+
+#: includes/class-frontend.php
+#: includes/class-metabox.php
+msgid "Essential"
+msgstr ""
+
+#: includes/class-metabox.php
+msgid "Always set for the \"Essential\" purpose."
+msgstr ""

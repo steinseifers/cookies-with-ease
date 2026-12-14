@@ -4,7 +4,7 @@ Tags: cookies, consent, cookie, EU law, gdpr
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -169,6 +169,10 @@ It bundles the Klaro! consent management JavaScript library, version 0.7.21, fro
 Stein's Cookies with Ease itself is licensed under GPLv2 or later (see the LICENSE file in the plugin folder). The bundled Klaro! library retains its original BSD-3-Clause license (see above).
 
 == Changelog ==
+= 1.0.1 =
+* Added the "Essential" purpose for Applications (suggested in the support forum). Applications with this purpose are always required: the switch can't be turned off by visitors. In the admin, choosing "Essential" automatically ticks and locks the "Required" option, and the setting is also enforced when saving and in the front end. Existing Applications are not affected.
+* Consent banner: on narrow screens (e.g. iPhones) the banner now keeps a margin to the screen edge instead of sticking to it.
+
 = 1.0.0 =
 * Renamed to "Stein's Cookies with Ease" (slug and text domain `stein-cookies-with-ease`); the "Powered by Klaro!" credit is no longer displayed in the frontend (the Klaro credit remains in this readme, the code and the license files); translations are provided via translate.wordpress.org instead of bundled language files; added the "External services" section.
 * Fork/rewrite based on Klaro Consent Manager 1.1.7: rebranding to Stein's Cookies with Ease, CSRF hardening of the settings reset (nonce + capability check), color fields switched to sanitize_hex_color(), output escaping in the frontend stylesheet, PHP 8 compatibility (isset() safeguards, wp_reset_postdata(), get_current_screen()), modernized register_setting() signature, removal of dead code and of the unfinished "cookie list" feature, added BSD-3-Clause license notice for the bundled Klaro library, added draft Application templates for common services (Google Analytics, Google Tag Manager, Facebook Pixel, YouTube, Vimeo, Google Maps) seeded on activation.
