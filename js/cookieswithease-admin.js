@@ -14,9 +14,15 @@ jQuery(document).ready(function($){
   // "Essential" purpose implies "Required": tick and lock the checkbox.
   // The server enforces this too; the lock is only for clarity.
   var $purpose = $("#klaro_purposes"), $required = $("#klaro_required"), $note = $("#klaro_required_note");
+  var requiredBefore = $required.prop("checked");
   function syncEssential() {
     var essential = $purpose.val() === "essential";
-    if (essential) { $required.prop("checked", true); }
+    if (essential && !$required.prop("disabled")) {
+      requiredBefore = $required.prop("checked");
+      $required.prop("checked", true);
+    } else if (!essential && $required.prop("disabled")) {
+      $required.prop("checked", requiredBefore);
+    }
     $required.prop("disabled", essential);
     $note.toggle(essential);
   }
