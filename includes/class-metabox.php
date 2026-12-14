@@ -84,7 +84,6 @@ class CookiesWithEase_Metabox {
 				<label><?php esc_html_e( 'Purpose', 'stein-cookies-with-ease' ); ?></label>
 
               	<select id="klaro_purposes" name="klaro_purposes">
-	                <option value="essential" <?php selected( esc_attr( $klaro_purposes ), 'essential' )?> ><?php esc_html_e("Essential", "stein-cookies-with-ease"); ?></option>
 	                <option value="analytics" <?php selected( esc_attr( $klaro_purposes ), 'analytics' )?> ><?php esc_html_e("Analytics", "stein-cookies-with-ease"); ?></option>
 	                <option value="advertising" <?php selected( esc_attr( $klaro_purposes ), 'advertising')?> ><?php esc_html_e("Advertising", "stein-cookies-with-ease");?></option>
                     <option value="security" <?php selected( esc_attr( $klaro_purposes ), 'security')?> ><?php esc_html_e("Security", "stein-cookies-with-ease");?></option>
@@ -92,6 +91,7 @@ class CookiesWithEase_Metabox {
                     <option value="functionality" <?php selected( esc_attr( $klaro_purposes ), 'functionality')?> ><?php esc_html_e("Functionality", "stein-cookies-with-ease");?></option>
                     <option value="styling" <?php selected( esc_attr( $klaro_purposes ), 'styling')?> ><?php esc_html_e("Styling", "stein-cookies-with-ease");?></option>
                     <option value="other" <?php selected( esc_attr( $klaro_purposes ), 'other')?> ><?php esc_html_e("Other", "stein-cookies-with-ease");?></option>
+	                <option value="essential" <?php selected( esc_attr( $klaro_purposes ), 'essential' )?> ><?php esc_html_e("Essential", "stein-cookies-with-ease"); ?></option>
 	          	</select>
 			</p>
 			<p>
